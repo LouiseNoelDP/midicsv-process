@@ -112,14 +112,14 @@ for file in args.files:
         try:
             rows = open(file).read().splitlines()
         except:
-            print "Couldn't open '" + file + "'. Does it exist?"
+            print (file + "'. Does it exist?")
             continue
     elif extension == "mid" or extension == "midi" or extension == "kar":
         print >> sys.stderr, "File: " + file + " (via midicsv)"
         try:
             rows = subprocess.check_output(["midicsv", file]).splitlines()
         except:
-            print "Couldn't open '" + file + "'. Does it exist? Is midicsv installed?"
+            print ("Couldnt open" + file + "'. Does it exist? Is midicsv installed?")
             continue
     elif extension == "mscx" or extension == "mscz":
         print >> sys.stderr, "File: " + file + " (via mscore and midicsv)"
@@ -129,7 +129,7 @@ for file in args.files:
             rows = subprocess.check_output(["midicsv", tmpFile ]).splitlines()
             subprocess.call(["rm", tmpFile])
         except:
-            print "Couldn't open '" + file + "'. Does it exist? Is mscore and midicsv installed?"
+            print ("Couldn't open '" + file + "'. Does it exist? Is mscore and midicsv installed?")
             continue
     else:
         print >> sys.stderr, "Ignoring: " + file + " (not a MIDI or CSV file)"
@@ -172,10 +172,10 @@ for file in args.files:
         finalNote = notes[-1]
         finalTick = finalNote.tick + finalNote.duration
         if args.ticks:
-            print finalTick
+            print (finalTick)
         elif args.duration:
-            print tempoMap.microsAtTick(finalTick)/1000000.0
+            print (tempoMap.microsAtTick(finalTick)/1000000.0)
     else: # print everything
-        print "start_ticks,start_secs,dur_ticks,dur_secs,pitch,fullNoteOctave,velocity,part"
+        print ("start_ticks,start_secs,dur_ticks,dur_secs,pitch,fullNoteOctave,velocity,part")
         for i, note in enumerate(notes):
-            print note.toString(tempoMap)
+            print (note.toString(tempoMap))
